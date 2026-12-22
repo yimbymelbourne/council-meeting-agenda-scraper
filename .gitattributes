@@ -3,7 +3,7 @@
 # produces garbage rather than a conflict, so refuse to merge them: resolve
 # by re-recording instead.
 #
-#   RECORD=<slug> poetry run pytest tests/scraper_test.py -k <slug>
+#   RECORD=<slug> uv run pytest tests/scraper_test.py -k <slug>
 tests/test-cases/*-replay_data.json -merge -diff linguist-generated
 
 # Expected results are small and human-readable, so keep them diffable — but

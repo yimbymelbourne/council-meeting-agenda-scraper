@@ -34,7 +34,7 @@ def _assert_matches(
     """Compare strictly, and say precisely what moved when it fails."""
     rerecord = (
         f"If this change is correct, re-record with:\n"
-        f"  RECORD={slug} poetry run pytest tests/scraper_test.py -k {slug}"
+        f"  RECORD={slug} uv run pytest tests/scraper_test.py -k {slug}"
     )
 
     if len(result) != len(expected):

@@ -6,7 +6,7 @@
 
 Derived from the recorded test fixtures, so it cannot disagree with
 what the scrapers actually produce. Regenerate with
-`poetry run python scripts/scorecard.py --markdown > docs/status.md`
+`uv run python scripts/scorecard.py --markdown > docs/status.md`
 whenever a fixture changes; CI checks it is current.
 
 - ✅ **complete** — multiple meetings across multiple years, with minutes

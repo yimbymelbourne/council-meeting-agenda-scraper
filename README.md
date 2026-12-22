@@ -79,7 +79,7 @@ repository, not from here. Its `Ingest councils` workflow runs nightly at
 branch, and calls adapter mode:
 
 ```bash
-poetry run python aus_council_scrapers/main.py --adapter --format json
+uv run python aus_council_scrapers/main.py --adapter --format json
 ```
 
 It then writes the results to its own database and records a per-council
@@ -119,8 +119,8 @@ listed councils as "Functioning" whose fixtures held a single meeting and no
 minutes.
 
 ```bash
-poetry run python scripts/scorecard.py          # every council
-poetry run python scripts/scorecard.py --gaps   # only what is unfinished
+uv run python scripts/scorecard.py          # every council
+uv run python scripts/scorecard.py --gaps   # only what is unfinished
 ```
 
 `docs/councils.md` lists every council tracked, with its meeting page and
@@ -132,19 +132,17 @@ slug.
 
 ## Development
 
-1. Setup and activate the Python environment of your choosing.
+1. Install [uv](https://docs.astral.sh/uv/) (for example `brew install uv`).
 
-2. Ensure you have `poetry` installed (e.g. with `pip install poetry`).
+2. Run `uv sync` to create the virtual environment and install the locked dependencies. It uses the Python version in `.python-version`.
 
-3. Run `poetry shell` to ensure you've activated the correct virtual env.
-
-4. Run `poetry install` to install dependencies.
+Prefix commands with `uv run` (for example `uv run pytest`), so they use that environment.
 
 Preferred code formatter is [Black](https://github.com/psf/black).
 
 ## Testing
 
-`poetry run pytest` will run all the tests, including on any new scrapers added to the `scrapers/` directory. These tests are also run through GitHub actions upon merge request.
+`uv run pytest` will run all the tests, including on any new scrapers added to the `scrapers/` directory. These tests are also run through GitHub actions upon merge request.
 
 # Running the Application
 
@@ -259,7 +257,7 @@ The short version:
    ten-line subclass rather than a parser:
 
    ```bash
-   poetry run python scripts/detect_platform.py <slug>
+   uv run python scripts/detect_platform.py <slug>
    ```
 
 2. Copy `docs/scraper_template.py` into
@@ -274,8 +272,8 @@ The short version:
 4. Record fixtures and check the result:
 
    ```bash
-   RECORD=<slug> poetry run pytest tests/scraper_test.py -k <slug> -v
-   poetry run python scripts/scorecard.py
+   RECORD=<slug> uv run pytest tests/scraper_test.py -k <slug> -v
+   uv run python scripts/scorecard.py
    ```
 
    Read the diff in `tests/test-cases/<slug>-result.json` before committing —

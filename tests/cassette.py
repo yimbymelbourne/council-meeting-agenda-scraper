@@ -48,7 +48,7 @@ class CassetteMiss(BaseException):
 
     def __init__(self, description: str, slug: str | None = None):
         hint = (
-            f"\n\nRe-record with:  RECORD={slug} poetry run pytest tests/scraper_test.py -k {slug}"
+            f"\n\nRe-record with:  RECORD={slug} uv run pytest tests/scraper_test.py -k {slug}"
             if slug
             else "\n\nRe-record this scraper's cassette with RECORD=<slug>."
         )

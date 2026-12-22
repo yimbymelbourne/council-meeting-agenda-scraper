@@ -416,7 +416,7 @@ Write or fix the scraper. Common patterns:
 ### Step 5 — Run Tests
 
 ```bash
-poetry run pytest tests/scraper_test.py -k <council_slug> -v
+uv run pytest tests/scraper_test.py -k <council_slug> -v
 ```
 
 If test data exists (`tests/test-cases/<slug>-replay_data.json` and `*-result.json`), the test runs in **playback mode** using cached HTTP responses — no network calls.
@@ -436,7 +436,7 @@ Playback is **strict**. Two things follow from that:
 by slug:
 
 ```bash
-RECORD=<council_slug> poetry run pytest tests/scraper_test.py -k <council_slug> -v
+RECORD=<council_slug> uv run pytest tests/scraper_test.py -k <council_slug> -v
 ```
 
 `-k` matches the **class** name, not the slug — `-k CanadaBay`, not
@@ -496,8 +496,8 @@ settle — during playback nothing is loading and `sleep` becomes a no-op.
 ### Step 6 — Check the scorecard
 
 ```bash
-poetry run python scripts/scorecard.py        # all councils
-poetry run python scripts/scorecard.py --gaps # only what is unfinished
+uv run python scripts/scorecard.py        # all councils
+uv run python scripts/scorecard.py --gaps # only what is unfinished
 ```
 
 [docs/status.md](docs/status.md) holds the same thing as a committed table —
@@ -507,7 +507,7 @@ It is generated, never hand-edited. **If your change alters any fixture, you
 must regenerate it or CI fails:**
 
 ```bash
-poetry run python scripts/scorecard.py --markdown > docs/status.md
+uv run python scripts/scorecard.py --markdown > docs/status.md
 ```
 
 The command derives coverage from the recorded fixtures — meetings found, years
@@ -561,13 +561,13 @@ bug.
 To test adapter output manually:
 
 ```bash
-poetry run python ./aus_council_scrapers/main.py --adapter --format json --council <slug>
+uv run python ./aus_council_scrapers/main.py --adapter --format json --council <slug>
 ```
 
 To filter by year:
 
 ```bash
-poetry run python ./aus_council_scrapers/main.py --adapter --format json --council <slug> --year 2024
+uv run python ./aus_council_scrapers/main.py --adapter --format json --council <slug> --year 2024
 ```
 
 ---

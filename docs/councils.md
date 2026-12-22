@@ -12,8 +12,8 @@ columns, and they drifted out of date — the table claimed councils were
 Status is now derived from the recorded fixtures instead:
 
 ```bash
-poetry run python scripts/scorecard.py          # every council
-poetry run python scripts/scorecard.py --gaps   # only what is unfinished
+uv run python scripts/scorecard.py          # every council
+uv run python scripts/scorecard.py --gaps   # only what is unfinished
 ```
 
 That reports meetings found, years covered, minutes coverage, and whether a
@@ -23,7 +23,7 @@ it cannot disagree with them.
 To find out what platform a council runs before writing a parser:
 
 ```bash
-poetry run python scripts/detect_platform.py <slug>
+uv run python scripts/detect_platform.py <slug>
 ```
 
 Councils with no link below have no known meeting page yet; finding one is the
