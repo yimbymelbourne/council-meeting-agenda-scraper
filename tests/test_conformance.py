@@ -169,5 +169,5 @@ def test_status_doc_is_current():
 
     assert generated == open("docs/status.md").read().strip(), (
         "docs/status.md is out of date. Regenerate it with:\n"
-        "  poetry run python scripts/scorecard.py --markdown > docs/status.md"
+        "  uv run python scripts/scorecard.py --markdown > docs/status.md"
     )
